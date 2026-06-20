@@ -1,0 +1,20 @@
+# Core (required)
+# NOTE: install the torch build that matches your accelerator FIRST, e.g.
+#   ROCm:  pip install torch --index-url https://download.pytorch.org/whl/rocm6.2
+#   CUDA:  pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   Intel: pip install torch intel-extension-for-pytorch
+# then: pip install -r requirements.txt
+# transformers/accelerate must be from the same era: very old transformers + new
+# accelerate breaks (removed dispatch_batches kwarg). >=4.46 is safe; 5.x works too.
+torch>=2.3
+transformers>=4.46
+datasets>=2.18
+accelerate>=0.34
+peft>=0.13
+tensorboard>=2.14
+# If torchao is present in your env, peft>=0.19 requires torchao>=0.16 (older builds
+# raise on LoRA injection). Uncomment to pin: torchao>=0.16
+
+# Optional fast-path / quantization (CUDA-first; ROCm partial; Intel XPU unsupported)
+# bitsandbytes>=0.43      # 4/8-bit quantization
+# unsloth                 # fused kernels (CUDA only)
